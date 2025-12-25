@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas!</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: #c0392b;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 0.2em;
+    text-shadow: 2px 2px #fff;
+  }
+
+  p {
+    font-size: 1.5em;
+    margin-top: 0;
+    text-shadow: 1px 1px #fff;
+  }
+
+  .snowflake {
+    position: absolute;
+    color: #fff;
+    user-select: none;
+    font-size: 1em;
+    top: -2em;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(100vh); }
+  }
+
+  .gift-box {
+    margin-top: 20px;
+    width: 150px;
+    height: 150px;
+    background: red;
+    border: 5px solid #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  .gift-box::before,
+  .gift-box::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+  }
+
+  .gift-box::before {
+    width: 20px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+
+  .gift-box::after {
+    width: 100%;
+    height: 20px;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .message {
+    display: none;
+    font-size: 1.5em;
+    color: green;
+    margin-top: 20px;
+  }
+
+  .audio-control {
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 10px 20px;
+    background: gold;
+    border-radius: 10px;
+    border: none;
+    color: #c0392b;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div>
+  <h1>Merry Christmas! 🎄</h1>
+  <p>Wishing you a joyous holiday season filled with love and happiness!</p>
+
+  <div class="gift-box" onclick="openGift()"></div>
+  <div class="message" id="message">🎁 Surprise! You are amazing! 🎁</div>
+
+  <button class="audio-control" onclick="toggleMusic()">Play Music 🎶</button>
+  <audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<script>
+  // Snowflake animation
+  const snowflakes = [];
+  const numFlakes = 50;
+
+  for (let i = 0; i < numFlakes; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.style.left = Math.random() * window.innerWidth + 'px';
+    flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+    flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    flake.innerHTML = '❄';
+    document.body.appendChild(flake);
+    snowflakes.push(flake);
+  }
+
+  // Gift box function
+  function openGift() {
+    const message = document.getElementById('message');
+    if(message.style.display === 'none') {
+      message.style.display = 'block';
+    } else {
+      message.style.display = 'none';
+    }
+  }
+
+  // Music play/pause
+  const music = document.getElementById('music');
+  let playing = false;
+  function toggleMusic() {
+    if(playing) {
+      music.pause();
+      playing = false;
+    } else {
+      music.play();
+      playing = true;
+    }
+  }
+</script>
+
+</body>
+</html>
